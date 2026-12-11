@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Attendance · StudentHub{% endblock %}{% block page_heading %}Attendance{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>Attendance</h1><p>Record daily attendance for registered students.</p></div></div>
+<div class="panel">
+<form method="get" class="search-form"><label class="date-label">Attendance date <input type="date" name="date" value="{{ selected_date }}"></label><button class="btn btn-dark">Load Date</button></form>
+{% if rows %}<form method="post"><input type="hidden" name="date" value="{{ selected_date }}"><div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>DEPARTMENT</th><th>STATUS</th></tr></thead><tbody>
+{% for s in rows %}<tr><td><strong>{{ s.name }}</strong></td><td>{{ s.department or '—' }}</td><td><select name="status_{{ s.id }}"><option value="Present" {{ 'selected' if s.status=='Present' else '' }}>Present</option><option value="Absent" {{ 'selected' if s.status=='Absent' else '' }}>Absent</option><option value="Late" {{ 'selected' if s.status=='Late' else '' }}>Late</option></select></td></tr>{% endfor %}
+</tbody></table></div><div class="panel-foot"><button class="btn btn-primary">Save Attendance</button></div></form>{% else %}<div class="empty"><div>◷</div><h3>No students available</h3><p>Add students before recording attendance.</p><a class="btn btn-primary" href="{{ url_for('add_student') }}">＋ Add Student</a></div>{% endif %}
+</div>{% endblock %}

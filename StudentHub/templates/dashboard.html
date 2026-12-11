@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · StudentHub{% endblock %}
+{% block page_heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome"><div><span class="eyebrow light">YOUR CAMPUS AT A GLANCE</span><h1>Welcome back, Administrator</h1><p>Here is what's happening in your student management system.</p></div><div class="welcome-icon">▦</div></div>
+<div class="stats">
+  <div class="stat-card"><div class="stat-icon blue">♙</div><span>Total Students</span><strong>{{ total }}</strong><small>Registered students</small></div>
+  <div class="stat-card"><div class="stat-icon green">✓</div><span>Present Today</span><strong>{{ present }}</strong><small>Attendance marked present</small></div>
+  <div class="stat-card"><div class="stat-icon orange">◷</div><span>Absent Today</span><strong>{{ absent }}</strong><small>Attendance marked absent</small></div>
+  <div class="stat-card"><div class="stat-icon purple">▤</div><span>Average Grade</span><strong>{{ avg }}%</strong><small>Across recorded grades</small></div>
+</div>
+<div class="panel">
+  <div class="panel-head"><div><h2>Recently Added Students</h2><p>Latest student registrations</p></div><a class="btn btn-outline" href="{{ url_for('students') }}">View all students →</a></div>
+  {% if recent %}<div class="table-wrap"><table><thead><tr><th>STUDENT</th><th>EMAIL</th><th>DEPARTMENT</th><th>SEMESTER</th></tr></thead><tbody>
+  {% for s in recent %}<tr><td><strong>{{ s.name }}</strong></td><td>{{ s.email }}</td><td>{{ s.department or '—' }}</td><td>{{ s.semester or '—' }}</td></tr>{% endfor %}
+  </tbody></table></div>{% else %}<div class="empty"><div>♙</div><h3>No students yet</h3><p>Add your first student to get started.</p><a class="btn btn-primary" href="{{ url_for('add_student') }}">＋ Add Student</a></div>{% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }} · StudentHub{% endblock %}{% block page_heading %}{{ heading }}{% endblock %}
+{% block content %}
+<div class="page-intro"><div><h1>{{ heading }}</h1><p>Enter the student's information below.</p></div><a class="btn btn-outline" href="{{ url_for('students') }}">← Back to Students</a></div>
+<div class="panel form-panel"><form method="post" class="form-grid">
+<label>Full Name *<input name="name" required value="{{ student.name or '' }}" placeholder="e.g. Ali Ahmed"></label>
+<label>Email Address *<input type="email" name="email" required value="{{ student.email or '' }}" placeholder="student@example.com"></label>
+<label>Department<input name="department" value="{{ student.department or '' }}" placeholder="e.g. Software Engineering"></label>
+<label>Semester<input name="semester" value="{{ student.semester or '' }}" placeholder="e.g. 3rd"></label>
+<label class="full">Phone Number<input name="phone" value="{{ student.phone or '' }}" placeholder="e.g. 03XX-XXXXXXX"></label>
+<div class="form-actions full"><button class="btn btn-primary">Save Student</button><a class="btn btn-outline" href="{{ url_for('students') }}">Cancel</a></div>
+</form></div>{% endblock %}

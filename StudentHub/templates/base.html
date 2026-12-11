@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}StudentHub{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script defer src="{{ url_for('static', filename='js/script.js') }}"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">S</span><span>StudentHub<small>MANAGEMENT PORTAL</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="{{ 'active' if request.endpoint=='dashboard' else '' }}" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+      <a class="{{ 'active' if request.endpoint in ['students','add_student','edit_student'] else '' }}" href="{{ url_for('students') }}">♙ <span>Students</span></a>
+      <a class="{{ 'active' if request.endpoint=='attendance' else '' }}" href="{{ url_for('attendance') }}">◷ <span>Attendance</span></a>
+      <a class="{{ 'active' if request.endpoint in ['grades','delete_grade'] else '' }}" href="{{ url_for('grades') }}">▤ <span>Grades</span></a>
+    </nav>
+    <div class="sidebar-bottom">StudentHub <span>Version 1.0</span></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">STUDENT MANAGEMENT</span><strong>{% block page_heading %}Overview{% endblock %}</strong></div><div class="profile"><span class="avatar">A</span><span>Administrator<small>System Admin</small></span></div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+      <footer>© 2026 StudentHub · Student Management System</footer>
+    </section>
+  </main>
+</div>
+</body></html>
